@@ -1,5 +1,6 @@
 ---
 title: Privacy Policy
+permalink: /PRIVACY/
 ---
 
 # Privacy Policy
