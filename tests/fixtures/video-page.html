@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PlaybackKeys Smoke Fixture</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #181818; }
+    video { width: 640px; height: 360px; background: #242424; }
+  </style>
+</head>
+<body>
+  <video src="data:video/mp4;base64,AAAA" controls></video>
+  <!-- Mirrors YouTube outside a playlist: the next button is hidden but still
+       links to the up-next video. -->
+  <a class="ytp-next-button" href="/watch?v=up-next" style="display: none"
+     onclick="event.preventDefault(); window.__pkNextClicks = (window.__pkNextClicks || 0) + 1">Next</a>
+  <script>
+    // Previous has no on-page button here, so the extension must fall back to
+    // the Media Session handler.
+    navigator.mediaSession.setActionHandler("previoustrack", () => {
+      window.__pkPrevCalls = (window.__pkPrevCalls || 0) + 1;
+    });
+  </script>
+</body>
+</html>
